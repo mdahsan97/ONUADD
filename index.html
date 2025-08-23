@@ -437,7 +437,7 @@
                         script += `ont port native-vlan ${pon} ${onuId} eth 1 vlan ${vlan}\n`;
                         script += `ont port car ${pon} ${onuId} eth 1 inbound ${bandwidth} outbound ${bandwidth}\n`;
                         script += `exit\n`;
-                        script += `service-port autoindex vlan ${vlan} gpon 0/${pon} port ${slot} ont ${onuId} gemport ${gemId} multi-service user-vlan ${vlan} tag-action transparent\n`;
+                        script += `service-port autoindex vlan ${vlan} gpon 0/0 port ${pon} ont ${onuId} gemport ${gemId} multi-service user-vlan ${vlan} tag-action transparent\n`;
                     }
                 } else if (onuPorts === 4) {
                     for (let i = 1; i <= 4; i++) {
@@ -459,7 +459,7 @@
                     script += `exit\n`;
                     vlanList.forEach((vlan, index) => {
                         if (vlan) {
-                            script += `service-port autoindex vlan ${vlan} gpon 0/${pon} port ${slot} ont ${onuId} gemport ${gemId} multi-service user-vlan ${vlan} tag-action transparent\n`;
+                            script += `service-port autoindex vlan ${vlan} gpon 0/0 port ${pon} ont ${onuId} gemport ${gemId} multi-service user-vlan ${vlan} tag-action transparent\n`;
                         }
                     });
                 }
@@ -597,4 +597,5 @@
 </script>
 
 </body>
+
 </html>
